@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-    <title>Projets — MCPRO, ONIIC-CI, Portfolio</title>
+    <title>Projets — MCPRO & ONIIC-CI en production</title>
     <meta name="description" content="Découvrez les projets de Zehi Serge Éric en développement web et cybersécurité.">
     <meta name="author" content="Zehi Serge Éric Kevin Fatcha">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -57,101 +57,363 @@
         </div>
     </nav>
 
+    <style>
+      /* ========== SECTION PROJETS — REDESIGN PREMIUM ========== */
+      .projects-hero {
+        text-align: center;
+        margin-bottom: 4rem;
+        position: relative;
+      }
+      .projects-hero .eyebrow {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-family: 'JetBrains Mono', monospace;
+        color: #ff006e;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        padding: 0.4rem 1rem;
+        border: 1px solid rgba(255, 0, 110, 0.3);
+        border-radius: 100px;
+        background: rgba(255, 0, 110, 0.05);
+      }
+      .projects-hero h2 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        background: linear-gradient(90deg, #fff 0%, #ff006e 50%, #8338ec 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.75rem;
+        letter-spacing: -1px;
+      }
+      .projects-hero p {
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .projects-showcase {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .showcase-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 0;
+        border-radius: 24px;
+        overflow: hidden;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity: 0;
+        transform: translateY(60px);
+        animation: showcaseReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .showcase-card:nth-of-type(2) { animation-delay: 0.2s; }
+      @keyframes showcaseReveal {
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .showcase-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
+      }
+      .showcase-card::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: 24px;
+        padding: 1px;
+        background: linear-gradient(135deg, transparent, var(--accent-glow, #ff006e), transparent);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.6s;
+        pointer-events: none;
+      }
+      .showcase-card:hover::before { opacity: 1; }
+
+      .showcase-visual {
+        position: relative;
+        min-height: 380px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: var(--card-bg);
+      }
+      .showcase-visual::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.15), transparent 60%);
+        pointer-events: none;
+      }
+      .visual-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 2rem;
+        color: #fff;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .showcase-card:hover .visual-content { transform: scale(1.05); }
+      .visual-icon {
+        font-size: 5rem;
+        margin-bottom: 1.5rem;
+        filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.4));
+        display: inline-block;
+        animation: iconFloat 4s ease-in-out infinite;
+      }
+      @keyframes iconFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+      .visual-name {
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: 3px;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      }
+      .visual-tagline {
+        font-size: 0.9rem;
+        opacity: 0.85;
+        font-family: 'JetBrains Mono', monospace;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .showcase-body {
+        padding: 3rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+      }
+      .body-label {
+        font-size: 0.7rem;
+        font-family: 'JetBrains Mono', monospace;
+        color: var(--accent-glow, #ff006e);
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+      }
+      .body-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+      }
+      .body-desc {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.98rem;
+        line-height: 1.65;
+        margin-bottom: 1.5rem;
+      }
+      .body-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.5rem 0;
+      }
+      .body-features li {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.9rem;
+        padding: 0.4rem 0;
+      }
+      .body-features li i {
+        color: var(--accent-glow, #ff006e);
+        font-size: 0.8rem;
+      }
+      .body-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.75rem;
+      }
+      .body-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 100px;
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.75rem;
+        font-family: 'JetBrains Mono', monospace;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s;
+      }
+      .body-tag:hover {
+        background: var(--accent-glow, #ff006e);
+        border-color: var(--accent-glow, #ff006e);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      .body-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.85rem 1.5rem;
+        border-radius: 100px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-btn.primary {
+        background: var(--accent-glow, #ff006e);
+        color: #fff;
+        box-shadow: 0 8px 30px -8px var(--accent-glow, #ff006e);
+      }
+      .cta-btn.primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px -8px var(--accent-glow, #ff006e);
+      }
+      .cta-btn.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .cta-btn.secondary:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .cta-btn i { transition: transform 0.3s; }
+      .cta-btn:hover i { transform: translateX(4px); }
+
+      /* Card MCPRO — palette orange/marine */
+      .card-mcpro { --accent-glow: #f97316; }
+      .card-mcpro .showcase-visual {
+        --card-bg: linear-gradient(135deg, #0c1e3d 0%, #1e3a8a 40%, #ea580c 100%);
+      }
+      /* Card ONIIC — palette vert/or */
+      .card-oniic { --accent-glow: #eab308; }
+      .card-oniic .showcase-visual {
+        --card-bg: linear-gradient(135deg, #052e16 0%, #166534 45%, #ca8a04 100%);
+      }
+      .card-oniic .showcase-body {
+        order: -1;
+      }
+
+      /* Responsive */
+      @media (max-width: 820px) {
+        .showcase-card {
+          grid-template-columns: 1fr;
+        }
+        .showcase-visual {
+          min-height: 260px;
+        }
+        .card-oniic .showcase-body {
+          order: 0;
+        }
+        .visual-icon { font-size: 4rem; }
+        .visual-name { font-size: 2.2rem; }
+        .showcase-body { padding: 2rem 1.5rem; }
+      }
+    </style>
+
     <section id="projects" class="projects">
         <div class="container">
-            <div class="section-title">
-                <h2>Mes Projets</h2>
-                <p>Découvrez les types de projets que je peux réaliser pour vous</p>
+            <div class="projects-hero">
+                <span class="eyebrow">Réalisations en production</span>
+                <h2>Projets phares</h2>
+                <p>Deux projets professionnels actuellement déployés en production, illustrant mon expertise full-stack, DevOps et cybersécurité.</p>
             </div>
-            <div class="projects-grid">
+            <div class="projects-showcase">
 
-                <!-- ================ PROJET 1 : MCPRO ================ -->
-                <div class="project-card hover-lift card-3d scroll-reveal">
-                    <div class="card-inner">
-                        <div class="project-image hover-shimmer" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#f97316 100%);display:flex;align-items:center;justify-content:center;">
-                            <div style="text-align:center;color:#fff;padding:2rem;">
-                                <i class="fas fa-shopping-cart" style="font-size:4rem;margin-bottom:1rem;text-shadow:0 4px 20px rgba(0,0,0,0.4);"></i>
-                                <div style="font-size:2rem;font-weight:900;letter-spacing:2px;">MCPRO</div>
-                                <div style="font-size:0.9rem;opacity:0.9;margin-top:0.3rem;">Central Pro Marketplace</div>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="#" class="project-link hover-elastic-bounce" title="Voir la plateforme"><i class="fas fa-external-link-alt"></i></a>
-                                </div>
-                            </div>
+                <!-- ============ MCPRO ============ -->
+                <article class="showcase-card card-mcpro">
+                    <div class="showcase-visual">
+                        <div class="visual-content">
+                            <div class="visual-icon"><i class="fas fa-store"></i></div>
+                            <div class="visual-name">MCPRO</div>
+                            <div class="visual-tagline">Central Pro · Marketplace</div>
                         </div>
                     </div>
-                    <div class="project-content">
-                        <h3>MCPRO — Marketplace multi-vendeurs</h3>
-                        <p>Plateforme e-commerce complète : back-office multi-vendeurs, catalogue produits, panier, checkout, gestion commandes et livraison. Application mobile MCPRO publiée sur Google Play. Déploiement continu sur VPS.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Full-Stack</span>
-                            <span class="project-tag">Node.js</span>
-                            <span class="project-tag">Admin UI</span>
-                            <span class="project-tag">App Mobile</span>
-                            <span class="project-tag">DevOps</span>
+                    <div class="showcase-body">
+                        <div class="body-label">// projet 01 — E-commerce B2B/B2C</div>
+                        <h3 class="body-title">Marketplace multi-vendeurs, web + mobile</h3>
+                        <p class="body-desc">Plateforme e-commerce complète bâtie sur Node.js : catalogue de 600+ produits, back-office multi-vendeurs, checkout, gestion des commandes et de la livraison, PWA installable et application Android publiée sur Google Play.</p>
+                        <ul class="body-features">
+                            <li><i class="fas fa-check"></i> Back-office admin refondu (design system unifié)</li>
+                            <li><i class="fas fa-check"></i> App mobile PWA + APK Android signé</li>
+                            <li><i class="fas fa-check"></i> Déploiement continu sur VPS Contabo (Plesk)</li>
+                            <li><i class="fas fa-check"></i> Authentification session partagée site ↔ app</li>
+                        </ul>
+                        <div class="body-tags">
+                            <span class="body-tag"><i class="fab fa-node-js"></i> Node.js</span>
+                            <span class="body-tag"><i class="fab fa-js"></i> JavaScript</span>
+                            <span class="body-tag"><i class="fas fa-mobile-alt"></i> PWA / TWA</span>
+                            <span class="body-tag"><i class="fab fa-android"></i> Android</span>
+                            <span class="body-tag"><i class="fas fa-server"></i> DevOps</span>
+                        </div>
+                        <div class="body-actions">
+                            <a href="https://app.mycentralpro.com" target="_blank" rel="noopener" class="cta-btn primary">
+                                Voir la plateforme <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="https://app.mycentralpro.com/pages/app-mobile.html" target="_blank" rel="noopener" class="cta-btn secondary">
+                                <i class="fas fa-mobile-alt"></i> App mobile
+                            </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- ================ PROJET 2 : ONIIC-CI ================ -->
-                <div class="project-card hover-lift card-3d scroll-reveal">
-                    <div class="card-inner">
-                        <div class="project-image hover-shimmer" style="background:linear-gradient(135deg,#052e16 0%,#166534 50%,#facc15 100%);display:flex;align-items:center;justify-content:center;">
-                            <div style="text-align:center;color:#fff;padding:2rem;">
-                                <i class="fas fa-landmark" style="font-size:4rem;margin-bottom:1rem;text-shadow:0 4px 20px rgba(0,0,0,0.4);"></i>
-                                <div style="font-size:1.6rem;font-weight:900;letter-spacing:2px;">ONIIC-CI</div>
-                                <div style="font-size:0.85rem;opacity:0.9;margin-top:0.3rem;">Site institutionnel</div>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://oniic-ci.org" target="_blank" rel="noopener" class="project-link hover-elastic-bounce" title="Voir le site en ligne"><i class="fas fa-external-link-alt"></i></a>
-                                </div>
-                            </div>
+                <!-- ============ ONIIC-CI ============ -->
+                <article class="showcase-card card-oniic">
+                    <div class="showcase-visual">
+                        <div class="visual-content">
+                            <div class="visual-icon"><i class="fas fa-landmark"></i></div>
+                            <div class="visual-name">ONIIC-CI</div>
+                            <div class="visual-tagline">Site institutionnel officiel</div>
                         </div>
                     </div>
-                    <div class="project-content">
-                        <h3>ONIIC-CI — Site officiel de l'ONIIC</h3>
-                        <p>Site institutionnel officiel de l'ONIIC-CI avec back-office de suivi des diligences. Stack Next.js déployée en production sur VPS Contabo (systemd + nginx). Envoi d'emails transactionnels via API Brevo. Recette formelle traçable, gestion sous Git.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Next.js</span>
-                            <span class="project-tag">Node.js</span>
-                            <span class="project-tag">Nginx</span>
-                            <span class="project-tag">Brevo API</span>
-                            <span class="project-tag">DevOps</span>
+                    <div class="showcase-body">
+                        <div class="body-label">// projet 02 — Site institutionnel</div>
+                        <h3 class="body-title">Site officiel &amp; suivi des diligences</h3>
+                        <p class="body-desc">Site institutionnel de l'ONIIC-CI (Ordre National des Ingénieurs Informaticiens de Côte d'Ivoire) bâti en Next.js, avec un back-office de suivi des diligences, comptes utilisateurs et système d'emails transactionnels. En production sur VPS avec systemd + nginx.</p>
+                        <ul class="body-features">
+                            <li><i class="fas fa-check"></i> Back-office métier — suivi des diligences</li>
+                            <li><i class="fas fa-check"></i> Emails transactionnels via API Brevo</li>
+                            <li><i class="fas fa-check"></i> Service systemd + proxy nginx en production</li>
+                            <li><i class="fas fa-check"></i> Recette formelle traçable, Git en flux CI</li>
+                        </ul>
+                        <div class="body-tags">
+                            <span class="body-tag"><i class="fab fa-react"></i> Next.js</span>
+                            <span class="body-tag"><i class="fab fa-node-js"></i> Node.js</span>
+                            <span class="body-tag"><i class="fas fa-server"></i> Nginx</span>
+                            <span class="body-tag"><i class="fas fa-envelope"></i> Brevo API</span>
+                            <span class="body-tag"><i class="fab fa-git-alt"></i> Git CI</span>
+                        </div>
+                        <div class="body-actions">
+                            <a href="https://oniic-ci.org" target="_blank" rel="noopener" class="cta-btn primary">
+                                Voir le site <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- ================ PROJET 3 : Portfolio ================ -->
-                <div class="project-card hover-lift card-3d scroll-reveal">
-                    <div class="card-inner">
-                        <div class="project-image hover-shimmer" style="background:linear-gradient(135deg,#0f0524 0%,#4c1d95 50%,#ec4899 100%);display:flex;align-items:center;justify-content:center;">
-                            <div style="text-align:center;color:#fff;padding:2rem;">
-                                <i class="fas fa-code" style="font-size:4rem;margin-bottom:1rem;text-shadow:0 4px 20px rgba(236,72,153,0.6);"></i>
-                                <div style="font-size:1.4rem;font-weight:900;letter-spacing:2px;">PORTFOLIO</div>
-                                <div style="font-size:0.85rem;opacity:0.9;margin-top:0.3rem;">Personal Cyberpunk Site</div>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="index.html" class="project-link hover-elastic-bounce" title="Site en cours"><i class="fas fa-external-link-alt"></i></a>
-                                    <a href="https://github.com/fatchakevin-cloud/PORTFOLIO" target="_blank" rel="noopener" class="project-link hover-elastic-bounce" title="Code source"><i class="fab fa-github"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Portfolio personnel</h3>
-                        <p>Ce portfolio même — design cyberpunk / néon, animations et effets glassmorphism. Version React alternative. Formulaire de contact fonctionnel avec backend PHP. Déploiement continu via GitHub Pages.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">HTML5</span>
-                            <span class="project-tag">CSS3</span>
-                            <span class="project-tag">JavaScript</span>
-                            <span class="project-tag">React</span>
-                            <span class="project-tag">PHP</span>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -161,7 +423,7 @@
             <div class="footer-content">
                 <div class="footer-about">
                     <div class="footer-logo">Zehi <span>Serge</span></div>
-                    <p>Développeur Web & Expert Cybersécurité passionné par la création de solutions innovantes et sécurisées.</p>
+                    <p>Développeur Full-Stack & Expert Cybersécurité passionné par la création de solutions innovantes et sécurisées.</p>
                     <div class="footer-social">
                         <a href="https://github.com/fatchakevin-cloud" target="_blank"><i class="fab fa-github"></i></a>
                     </div>
@@ -177,7 +439,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Zehi Serge Éric. Suivez-moi sur <a href="https://github.com/fatchakevin-cloud" target="_blank">GitHub</a></p>
+                <p>&copy; 2026 Zehi Serge Éric. Suivez-moi sur <a href="https://github.com/fatchakevin-cloud" target="_blank">GitHub</a></p>
             </div>
         </div>
     </footer>
